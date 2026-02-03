@@ -13,8 +13,8 @@ Each new project is automatically numbered (`ProjectPy_1`, `ProjectPy_2`, etc.) 
 
 ## Usage
 
-1. Edit the `base_path` and `prefix` variables in `create_project.py` to match your system.  
+1. Edit the `BASE_DIR` variables in `main.py` to match your system.  
 2. Run the script:
 
 ```bash
-python create_project.py
+python main.py

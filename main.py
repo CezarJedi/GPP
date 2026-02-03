@@ -2,16 +2,16 @@ import os
 import json
 
 # Base directory where new Python projects will be created
-base_path = r"C:\_Programe_Cezar\Python"
+BASE_DIR = r"C:\_Programe_Cezar\Python"
 
 # Prefix for project folder names
-prefix = "ProjectPy_"
+PREFIX = "ProjectPy_"
 
 nr = 1
-while os.path.exists(os.path.join(base_path, prefix + str(nr))):
+while os.path.exists(os.path.join(BASE_DIR, PREFIX + str(nr))):
     nr += 1
 
-project_path = os.path.join(base_path, prefix + str(nr))
+project_path = os.path.join(BASE_DIR, PREFIX + str(nr))
 os.makedirs(project_path)
 
 main_py = os.path.join(project_path, "main.py")
