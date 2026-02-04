@@ -5,7 +5,7 @@ import json
 BASE_DIR = r"C:\_Programe_Cezar\Python"
 
 # Prefix for project folder names
-PREFIX = "ProjectPy_"
+PREFIX = "ProiectPy_"
 
 nr = 1
 while os.path.exists(os.path.join(BASE_DIR, PREFIX + str(nr))):
