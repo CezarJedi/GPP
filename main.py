@@ -2,7 +2,7 @@ import os
 import json
 
 # Base directory where new Python projects will be created
-BASE_DIR = r"C:\_Programe_Cezar\Python"
+BASE_DIR = r"C:\_Programe_Cezar\Python\_ProblemeML"
 
 # Prefix for project folder names
 PREFIX = "ProiectPy_"
