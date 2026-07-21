@@ -1,40 +1,43 @@
-import os
+#!/usr/bin/env python3
+
+from pathlib import Path
 import json
+import subprocess
 
-# Base directory where new Python projects will be created
-BASE_DIR = r"C:\_Programe_Cezar\Python\_ProblemeML"
+# Base directory
+BASE_DIR = Path.home() / "_ProgrameCezar" / "Python" / "_ProblemeML"
+BASE_DIR.mkdir(parents=True, exist_ok=True)
 
-# Prefix for project folder names
 PREFIX = "ProiectPy_"
 
 nr = 1
-while os.path.exists(os.path.join(BASE_DIR, PREFIX + str(nr))):
+while (BASE_DIR / f"{PREFIX}{nr}").exists():
     nr += 1
 
-project_path = os.path.join(BASE_DIR, PREFIX + str(nr))
-os.makedirs(project_path)
+project_path = BASE_DIR / f"{PREFIX}{nr}"
+project_path.mkdir()
 
-main_py = os.path.join(project_path, "main.py")
-with open(main_py, "w", encoding="utf-8") as f:
-    f.write(f"# main.py\n\nprint('Hello World')\n")
+(project_path / "main.py").write_text(
+    "# main.py\n\nprint('Hello World')\n",
+    encoding="utf-8"
+)
 
-main_ipynb = os.path.join(project_path, "main.ipynb")
 notebook_content = {
-    "cells": [
-        {
-            "cell_type": "code",
-            "metadata": {},
-            "source": [f"print('Hello World')"],
-            "outputs": [],
-            "execution_count": None
-        }
-    ],
+    "cells": [{
+        "cell_type": "code",
+        "metadata": {},
+        "source": ["print('Hello World')"],
+        "outputs": [],
+        "execution_count": None
+    }],
     "metadata": {},
     "nbformat": 4,
     "nbformat_minor": 5
 }
 
-with open(main_ipynb, "w", encoding="utf-8") as f:
+with open(project_path / "main.ipynb", "w", encoding="utf-8") as f:
     json.dump(notebook_content, f, indent=4)
 
-print(f"Created new Python project with .py file and Jupyter notebook: {project_path}")
+print(f"Created: {project_path}")
+
+subprocess.Popen(["code", str(project_path)])
